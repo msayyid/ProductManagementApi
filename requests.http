@@ -1,0 +1,326 @@
+ @baseUrl = http://localhost:5290
+
+### 1. Create an available product
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "name": "Laptop",
+  "price": 899.99,
+  "isAvailable": true
+}
+
+
+### 2. Create an unavailable product
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "name": "Monitor",
+  "price": 249.99,
+  "isAvailable": false
+}
+
+
+### 3. Retrieve all products
+GET {{baseUrl}}/products
+
+
+### 4. Retrieve a product by ID
+GET {{baseUrl}}/products/1
+
+
+### 5. Retrieve available products
+GET {{baseUrl}}/products/available
+
+
+### 6. Update a product
+PUT {{baseUrl}}/products/1
+Content-Type: application/json
+
+{
+  "name": "Laptop Pro",
+  "price": 1099.99,
+  "isAvailable": true
+}
+
+
+### 7. Retrieve the updated product
+GET {{baseUrl}}/products/1
+
+
+### 8. Delete a product
+DELETE {{baseUrl}}/products/2
+
+
+### 9. Retrieve the deleted product
+GET {{baseUrl}}/products/2
+
+
+### 10. Create a product with an invalid name
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "name": "",
+  "price": 100,
+  "isAvailable": true
+}
+
+
+### 11. Create a product with a negative price
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "name": "Keyboard",
+  "price": -50,
+  "isAvailable": true
+}
+
+
+### 12. Delete a nonexistent product
+DELETE {{baseUrl}}/products/999
+
+
+### 13. Update a nonexistent product
+PUT {{baseUrl}}/products/999
+Content-Type: application/json
+
+{
+  "name": "Mouse",
+  "price": 25,
+  "isAvailable": true
+}
+
+
+### 14. Retrieve all remaining products
+GET {{baseUrl}}/products
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+########
+########
+########
+ 
+ 
+### Create another category
+POST http://localhost:5290/categories
+Content-Type: application/json
+
+{
+  "name": "Accessories"
+}
+
+
+### Retrieve the new category
+GET http://localhost:5290/categories/2
+
+
+### Create a product belonging to Electronics
+POST http://localhost:5290/products
+Content-Type: application/json
+
+{
+  "name": "Keyboard",
+  "price": 79.99,
+  "isAvailable": true,
+  "categoryId": 1
+}
+
+
+### Retrieve Electronics with its products
+GET http://localhost:5290/categories/1/with-products
+
+
+### Retrieve Laptop Pro with its category
+GET http://localhost:5290/products/1/with-category
+
+
+### Attempt to create a product with an invalid category
+POST http://localhost:5290/products
+Content-Type: application/json
+
+{
+  "name": "Mouse",
+  "price": 29.99,
+  "isAvailable": true,
+  "categoryId": 999
+}
+
+
+
+
+
+### Successfully update Laptop Pro and change its category
+PUT http://localhost:5290/products/1
+Content-Type: application/json
+
+{
+  "name": "Laptop Pro",
+  "price": 1199.99,
+  "isAvailable": true,
+  "categoryId": 2
+}
+
+
+### Verify that the category has changed
+GET http://localhost:5290/products/1/with-category
+
+
+### Update an existing product with an invalid category
+PUT http://localhost:5290/products/1
+Content-Type: application/json
+
+{
+  "name": "Laptop Pro",
+  "price": 500,
+  "isAvailable": true,
+  "categoryId": 999
+}
+
+
+### Update a nonexistent product with a valid category
+PUT http://localhost:5290/products/999
+Content-Type: application/json
+
+{
+  "name": "Laptop",
+  "price": 500,
+  "isAvailable": true,
+  "categoryId": 1
+}
+
+
+### Update a nonexistent product with an invalid category
+PUT http://localhost:5290/products/999
+Content-Type: application/json
+
+{
+  "name": "Laptop",
+  "price": 500,
+  "isAvailable": true,
+  "categoryId": 999
+}
+
+
+### Verify that the failed updates did not modify Laptop Pro
+GET http://localhost:5290/products/1/with-category
+
+
+### Retrieve Electronics with its remaining products
+GET http://localhost:5290/categories/1/with-products
+
+
+### Retrieve Accessories with its products
+GET http://localhost:5290/categories/2/with-products
+
+
+
+
+
+
+
+
+
+
+
+
+
+### 1. Create the first supplier
+POST http://localhost:5290/suppliers
+Content-Type: application/json
+
+{
+  "name": "Tech Distribution",
+  "email": "sales@example.com"
+}
+
+
+### 2. Create the second supplier
+POST http://localhost:5290/suppliers
+Content-Type: application/json
+
+{
+  "name": "Global Electronics",
+  "email": "contact@example.com"
+}
+
+
+### 3. Assign supplier 1 to Laptop Pro
+POST http://localhost:5290/products/1/suppliers/1
+
+
+### 4. Assign supplier 2 to Laptop Pro
+POST http://localhost:5290/products/1/suppliers/2
+
+
+### 5. Assign supplier 1 to Keyboard
+POST http://localhost:5290/products/2/suppliers/1
+
+
+### 6. Retrieve Laptop Pro with its suppliers
+GET http://localhost:5290/products/1/with-suppliers
+
+
+### 7. Retrieve Keyboard with its suppliers
+GET http://localhost:5290/products/2/with-suppliers
+
+
+### 8. Retrieve supplier 1 with its products
+GET http://localhost:5290/suppliers/1/with-products
+
+
+### 9. Retrieve supplier 2 with its products
+GET http://localhost:5290/suppliers/2/with-products
+
+
+### 10. Attempt duplicate assignment
+POST http://localhost:5290/products/1/suppliers/1
+
+
+### 11. Attempt to assign a nonexistent supplier
+POST http://localhost:5290/products/1/suppliers/999
+
+
+### 12. Attempt to assign to a nonexistent product
+POST http://localhost:5290/products/999/suppliers/1
+
+
+### 13. Retrieve a nonexistent supplier
+GET http://localhost:5290/suppliers/999/with-products
+
+
+### 14. Retrieve a nonexistent product
+GET http://localhost:5290/products/999/with-suppliers
+
+
+### 15. Create a supplier with an empty name
+POST http://localhost:5290/suppliers
+Content-Type: application/json
+
+{
+  "name": "",
+  "email": "sales@example.com"
+}
+
+
+### 16. Create a supplier with an empty email
+POST http://localhost:5290/suppliers
+Content-Type: application/json
+
+{
+  "name": "Test Supplier",
+  "email": ""
+}
